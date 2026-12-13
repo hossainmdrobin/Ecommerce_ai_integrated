@@ -4,8 +4,6 @@ import { Owner } from "@/models/Owner";
 import { signupSchema } from "@/validators/auth";
 import { hashPassword, signToken, setAuthCookie } from "@/lib/auth";
 
-export const dynamic = "force-dynamic";
-
 export async function POST(req: Request): Promise<NextResponse> {
   await connectDB();
 
@@ -24,7 +22,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     );
   }
 
-  const { email, password, role } = parsed.data;
+  const { email, password } = parsed.data;
 
   const existing = await Owner.findOne({ email }).lean();
   if (existing) {
@@ -39,14 +37,12 @@ export async function POST(req: Request): Promise<NextResponse> {
   const owner = await Owner.create({
     email,
     passwordHash,
-    role,
     isActive: true,
   });
 
   const token = signToken({
     id: owner._id.toString(),
     email: owner.email,
-    role: owner.role,
   });
 
   const res = NextResponse.json(
@@ -54,7 +50,6 @@ export async function POST(req: Request): Promise<NextResponse> {
       user: {
         id: owner._id.toString(),
         email: owner.email,
-        role: owner.role,
       },
     },
     { status: 201 },

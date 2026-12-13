@@ -6,7 +6,6 @@ export const signupSchema = z.object({
     .string()
     .min(8, "Password must be at least 8 characters")
     .max(128, "Password is too long"),
-  role: z.enum(["admin", "owner"]).default("owner"),
 });
 
 export const loginSchema = z.object({

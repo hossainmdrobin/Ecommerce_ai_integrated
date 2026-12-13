@@ -3,8 +3,6 @@ import { connectDB } from "@/models/db";
 import { Owner } from "@/models/Owner";
 import { getTokenFromCookies, verifyToken } from "@/lib/auth";
 
-export const dynamic = "force-dynamic";
-
 export async function GET(req: Request): Promise<NextResponse> {
   const token = getTokenFromCookies(req.headers.get("cookie"));
   if (!token) {
